@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oracle DBA - Examen Complet 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#0a0e14;--card:#12171f;--accent1:#ff8c42;--accent2:#39d0d8;--green:#7ec699;--red:#ff6b6b;--purple:#c792ea;--text:#e6e8eb;--text2:#8b9199;--border:#2a3140}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;background-image:radial-gradient(ellipse at 10% 20%,rgba(255,140,66,.08) 0%,transparent 50%),radial-gradient(ellipse at 90% 80%,rgba(57,208,216,.08) 0%,transparent 50%)}
+        .container{max-width:1100px;margin:0 auto;padding:1.5rem}
+        header{text-align:center;padding:2rem 0;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+        .logo{font-family:'JetBrains Mono',monospace;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .subtitle{color:var(--text2);margin-top:.5rem}
+        .stats{display:flex;justify-content:center;gap:2rem;padding:1rem;background:var(--card);border-radius:10px;margin-bottom:1.5rem;flex-wrap:wrap}
+        .stat-val{font-size:1.8rem;font-weight:700;font-family:'JetBrains Mono'}
+        .stat-val.g{color:var(--green)}.stat-val.r{color:var(--red)}.stat-val.c{color:var(--accent2)}
+        .stat-lbl{color:var(--text2);font-size:.8rem;text-transform:uppercase}
+        .tabs{display:flex;gap:.8rem;margin-bottom:1.5rem;justify-content:center;flex-wrap:wrap}
+        .tab{padding:.7rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text2);cursor:pointer;transition:.3s;font-size:.9rem}
+        .tab:hover{border-color:var(--accent1)}.tab.active{background:linear-gradient(135deg,rgba(255,140,66,.2),rgba(57,208,216,.1));border-color:var(--accent1);color:var(--text)}
+        .chapter-tabs{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap;justify-content:center}
+        .ch-tab{padding:.5rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:.85rem;color:var(--text2)}
+        .ch-tab:hover,.ch-tab.active{border-color:var(--accent2);color:var(--accent2)}
+        .progress{margin-bottom:1.5rem}.progress-bar{height:8px;background:var(--card);border-radius:4px;overflow:hidden}
+        .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent1),var(--accent2));transition:.5s}
+        .progress-txt{display:flex;justify-content:space-between;font-size:.85rem;color:var(--text2);margin-bottom:.3rem}
+        .card{background:var(--card);border-radius:14px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;animation:fadeIn .4s}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+        .q-header{display:flex;justify-content:space-between;margin-bottom:1rem}
+        .q-num{font-family:'JetBrains Mono';font-size:.85rem;color:var(--accent1);background:rgba(255,140,66,.1);padding:.3rem .6rem;border-radius:5px}
+        .q-type{font-size:.75rem;color:var(--purple);background:rgba(199,146,234,.1);padding:.3rem .6rem;border-radius:5px}
+        .q-text{font-size:1.1rem;line-height:1.5;margin-bottom:1rem}
+        .opts{display:flex;flex-direction:column;gap:.6rem}
+        .opt{display:flex;align-items:center;padding:.8rem 1rem;background:var(--bg);border:2px solid var(--border);border-radius:8px;cursor:pointer;transition:.3s}
+        .opt:hover:not(.dis){border-color:var(--accent2);background:rgba(57,208,216,.05)}
+        .opt.sel{border-color:var(--accent2);background:rgba(57,208,216,.1)}
+        .opt.ok{border-color:var(--green);background:rgba(126,198,153,.15)}
+        .opt.ko{border-color:var(--red);background:rgba(255,107,107,.15)}
+        .opt.dis{cursor:default}
+        .opt-let{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--card);border-radius:5px;font-family:'JetBrains Mono';font-weight:600;margin-right:.8rem;font-size:.85rem}
+        .opt.ok .opt-let{background:var(--green);color:var(--bg)}
+        .opt.ko .opt-let{background:var(--red);color:var(--bg)}
+        .expl{margin-top:1rem;padding:1rem;background:rgba(199,146,234,.08);border-left:3px solid var(--purple);border-radius:0 8px 8px 0;display:none}
+        .expl.show{display:block}
+        .expl-title{color:var(--purple);font-weight:600;font-size:.85rem;margin-bottom:.3rem}
+        .expl-text{color:var(--text2);line-height:1.5;font-size:.95rem}
+        .btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+        .btn{padding:.8rem 1.5rem;border:none;border-radius:8px;font-family:'Outfit';font-size:.95rem;font-weight:600;cursor:pointer;transition:.3s}
+        .btn-p{background:linear-gradient(135deg,var(--accent1),#ff6b35);color:#fff}
+        .btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,140,66,.3)}
+        .btn-s{background:var(--card);color:var(--text);border:1px solid var(--border)}
+        .btn-s:hover{border-color:var(--accent2)}
+        .section{display:none}.section.active{display:block}
+        .course h2{color:var(--accent1);font-size:1.4rem;margin-bottom:1rem;border-bottom:2px solid var(--accent1);padding-bottom:.5rem}
+        .course h3{color:var(--accent2);margin:1.2rem 0 .6rem;font-size:1.1rem}
+        .course p,.course li{color:var(--text2);line-height:1.7;margin-bottom:.4rem}
+        .course ul{padding-left:1.2rem}
+        .course code{font-family:'JetBrains Mono';background:var(--bg);padding:.15rem .4rem;border-radius:3px;color:var(--green);font-size:.85rem}
+        .code-block{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:.8rem;margin:.8rem 0;font-family:'JetBrains Mono';font-size:.8rem;color:var(--green);overflow-x:auto}
+        .answers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.6rem}
+        .ans-item{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.6rem;text-align:center}
+        .ans-item .num{color:var(--accent1);font-weight:600}.ans-item .ans{color:var(--green);font-weight:700;font-family:'JetBrains Mono'}
+        .schema{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1rem;margin:1rem 0;text-align:center}
+        .schema-title{color:var(--accent2);margin-bottom:.8rem;font-weight:600}
+        .schema-box{display:inline-block;padding:.6rem 1rem;margin:.3rem;border:2px solid;border-radius:6px;font-size:.85rem}
+        .schema-box.orange{border-color:var(--accent1);color:var(--accent1)}
+        .schema-box.cyan{border-color:var(--accent2);color:var(--accent2)}
+        .schema-box.green{border-color:var(--green);color:var(--green)}
+        .schema-box.purple{border-color:var(--purple);color:var(--purple)}
+        .schema-arrow{color:var(--text2);margin:0 .3rem}
+        .tip{background:rgba(126,198,153,.1);border-left:3px solid var(--green);padding:.8rem;border-radius:0 6px 6px 0;margin:.8rem 0}
+        .tip-title{color:var(--green);font-weight:600;margin-bottom:.3rem}
+        .warn{background:rgba(255,107,107,.1);border-left:3px solid var(--red);padding:.8rem;border-radius:0 6px 6px 0;margin:.8rem 0}
+        .warn-title{color:var(--red);font-weight:600;margin-bottom:.3rem}
+        table{width:100%;border-collapse:collapse;margin:.8rem 0}
+        th,td{padding:.6rem;border:1px solid var(--border);text-align:left;font-size:.9rem}
+        th{background:var(--bg);color:var(--accent2)}
+        @media(max-width:768px){.container{padding:1rem}.logo{font-size:1.8rem}.stats{gap:1rem}.q-text{font-size:1rem}}
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="logo">ORACLE DBA 2026</div>
+        <p class="subtitle">Préparation Examen - Tous les Chapitres</p>
+    </header>
+    <div class="stats">
+        <div class="stat"><div class="stat-val g" id="ok">0</div><div class="stat-lbl">Correctes</div></div>
+        <div class="stat"><div class="stat-val r" id="ko">0</div><div class="stat-lbl">Incorrectes</div></div>
+        <div class="stat"><div class="stat-val c" id="tot">0</div><div class="stat-lbl">Répondues</div></div>
+    </div>
+    <div class="tabs">
+        <button class="tab active" onclick="setMode('quiz')">🎯 Quiz</button>
+        <button class="tab" onclick="setMode('revision')">📚 Révision</button>
+        <button class="tab" onclick="setMode('course')">📖 Cours</button>
+        <button class="tab" onclick="setMode('answers')">✅ Réponses</button>
+    </div>
+    <div id="quizSection" class="section active">
+        <div class="chapter-tabs">
+            <button class="ch-tab active" onclick="setCh('datafiles')">Datafiles</button>
+            <button class="ch-tab" onclick="setCh('instance')">Instance</button>
+            <button class="ch-tab" onclick="setCh('redo')">Redo Logs</button>
+            <button class="ch-tab" onclick="setCh('control')">Control Files</button>
+            <button class="ch-tab" onclick="setCh('tablespace')">Tablespaces</button>
+            <button class="ch-tab" onclick="setCh('access')">Accès BD</button>
+        </div>
+        <div class="progress"><div class="progress-txt"><span>Progression</span><span id="progTxt">0/80</span></div><div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div></div>
+        <div id="qContainer"></div>
+        <div class="btns">
+            <button class="btn btn-s" onclick="prev()" id="prevBtn">← Précédent</button>
+            <button class="btn btn-p" onclick="validate()" id="valBtn">Valider</button>
+            <button class="btn btn-p" onclick="next()" id="nextBtn" style="display:none">Suivant →</button>
+        </div>
+    </div>
+    <div id="courseSection" class="section"></div>
+    <div id="answersSection" class="section"></div>
+</div>
+<script>
+const Q={
+datafiles:[
+{id:1,q:"Un fichier de données Oracle sert principalement à :",o:["Stocker les fichiers de log","Stocker les objets de la base (tables, index, etc.)","Stocker les paramètres d'initialisation","Sauvegarder les requêtes SQL"],a:"B",m:0,e:"Les datafiles stockent les objets de la base comme tables, index, segments."},
+{id:2,q:"Les fichiers de données sont associés à :",o:["Une instance","Un utilisateur","Un tablespace","Un schéma"],a:"C",m:0,e:"Un datafile appartient obligatoirement à un tablespace."},
+{id:3,q:"Quelle commande permet d'ajouter un datafile à un tablespace existant ?",o:["CREATE DATAFILE","ADD DATAFILE","ALTER TABLESPACE","CREATE TABLESPACE"],a:"C",m:0,e:"ALTER TABLESPACE ... ADD DATAFILE est la syntaxe correcte."},
+{id:4,q:"Quel est le format par défaut d'un fichier de données Oracle ?",o:[".dbf",".ora",".log",".ctl"],a:"A",m:0,e:"Extension standard: .dbf (database file)."},
+{id:5,q:"Un tablespace peut contenir :",o:["Un seul datafile","Plusieurs datafiles","Un seul fichier de contrôle","Un seul redo log"],a:"B",m:0,e:"Un tablespace peut contenir plusieurs datafiles."},
+{id:6,q:"Quel dictionnaire de données contient les informations sur les datafiles ?",o:["USER_DATAFILES","DBA_DATA_FILES","ALL_DATAFILES","V$DATAFILES"],a:"B",m:0,e:"DBA_DATA_FILES est la vue principale."},
+{id:7,q:"Quelle vue nécessite les privilèges DBA ?",o:["USER_DATAFILES","ALL_DATAFILES","DBA_DATA_FILES","V$INSTANCE"],a:"C",m:0,e:"Les vues DBA_ nécessitent des privilèges administrateur."},
+{id:8,q:"Que se passe-t-il si un datafile devient indisponible ?",o:["L'instance s'arrête toujours","Le tablespace devient inaccessible","La base est supprimée","Rien ne se passe"],a:"B",m:0,e:"Le tablespace associé devient inaccessible."},
+{id:9,q:"Un datafile peut être en mode AUTOEXTEND pour :",o:["Réduire sa taille automatiquement","Augmenter sa taille automatiquement","Changer de tablespace","Être compressé"],a:"B",m:0,e:"AUTOEXTEND permet la croissance automatique."},
+{id:10,q:"Quelle clause permet d'activer l'auto-extension ?",o:["AUTOEXTEND ON","ENABLE EXTEND","RESIZE AUTO","GROW ON"],a:"A",m:0,e:"AUTOEXTEND ON active l'extension automatique."},
+{id:11,q:"Quelle commande permet de redimensionner un datafile ?",o:["ALTER DATABASE RESIZE","ALTER TABLESPACE RESIZE","ALTER DATABASE DATAFILE","ALTER USER"],a:"C",m:0,e:"ALTER DATABASE DATAFILE ... RESIZE."},
+{id:12,q:"Quelle est l'unité minimale de stockage dans un datafile ?",o:["Ligne","Colonne","Bloc","Segment"],a:"C",m:0,e:"Le bloc Oracle est l'unité minimale de stockage."},
+{id:13,q:"Un datafile appartient obligatoirement à :",o:["Un schéma","Un utilisateur","Une table","Un tablespace"],a:"D",m:0,e:"Chaque datafile appartient à un tablespace."},
+{id:14,q:"Peut-on supprimer un datafile avec DROP DATAFILE ?",o:["Oui","Non","Seulement en mode NOARCHIVE","Seulement en mode ARCHIVE"],a:"B",m:0,e:"DROP DATAFILE n'existe pas."},
+{id:15,q:"Pour supprimer un datafile, on utilise :",o:["DROP DATAFILE","DELETE DATAFILE","DROP TABLESPACE INCLUDING CONTENTS AND DATAFILES","ALTER DATABASE REMOVE DATAFILE"],a:"C",m:0,e:"Via DROP TABLESPACE INCLUDING CONTENTS AND DATAFILES."},
+{id:16,q:"Les datafiles contiennent :",o:["Des instructions SQL","Des métadonnées uniquement","Des données utilisateur et système","Des mots de passe"],a:"C",m:0,e:"Données utilisateur et système (dictionnaire)."},
+{id:17,q:"Quel tablespace utilise un seul datafile logique ?",o:["Bigfile tablespace","Smallfile tablespace","Temporary tablespace","Undo tablespace"],a:"A",m:0,e:"Bigfile = 1 seul datafile logique de grande taille."},
+{id:18,q:"Quelle vue affiche la taille et l'état des datafiles ?",o:["V$LOG","DBA_DATA_FILES","DBA_TABLES","V$CONTROLFILE"],a:"B",m:0,e:"DBA_DATA_FILES contient taille, chemin et état."},
+{id:19,q:"Quelle clause fixe la taille maximale d'auto-extension ?",o:["MAXSIZE","LIMIT","EXTENT MAX","STOPSIZE"],a:"A",m:0,e:"MAXSIZE définit la limite maximale."},
+{id:20,q:"Un datafile peut être mis hors ligne avec :",o:["ALTER DATABASE DATAFILE OFFLINE","DROP DATAFILE","SHUTDOWN DATAFILE","DELETE DATAFILE"],a:"A",m:0,e:"ALTER DATABASE DATAFILE ... OFFLINE."},
+{id:21,q:"Quand un datafile est OFFLINE :",o:["La base s'arrête","Le tablespace est inutilisable","Les objets du datafile sont inaccessibles","Les redo logs sont supprimés"],a:"C",m:0,e:"Les objets du datafile deviennent inaccessibles."},
+{id:22,q:"Quel tablespace contient toujours au moins un datafile ?",o:["TEMP","USERS","SYSTEM","UNDO"],a:"C",m:0,e:"SYSTEM est obligatoire avec le dictionnaire de données."},
+{id:23,q:"Les datafiles SYSTEM sont essentiels car ils contiennent :",o:["Les données utilisateurs","Les vues dynamiques","Le dictionnaire de données","Les redo logs"],a:"C",m:0,e:"SYSTEM contient le dictionnaire de données."},
+{id:24,q:"Peut-on déplacer un datafile ?",o:["Non","Oui, avec ALTER DATABASE","Oui, avec COPY","Oui, avec DROP TABLE"],a:"B",m:0,e:"ALTER DATABASE permet de déplacer un datafile."},
+{id:25,q:"Quelle vue permet de consulter l'espace libre ?",o:["DBA_DATA_FILES","DBA_FREE_SPACE","USER_TABLES","V$LOGFILE"],a:"B",m:0,e:"DBA_FREE_SPACE affiche l'espace libre."},
+{id:26,q:"Un datafile appartient à combien de tablespaces ?",o:["Plusieurs","Deux","Un seul","Aucun"],a:"C",m:0,e:"Un datafile = un seul tablespace."},
+{id:27,q:"Le rôle principal des datafiles TEMP ?",o:["Stocker les index","Stocker les données permanentes","Stocker les résultats temporaires (tri, hash)","Sauvegarder la base"],a:"C",m:0,e:"TEMP = résultats temporaires des tris et hash."},
+{id:28,q:"Quel paramètre contrôle la taille initiale ?",o:["EXTENT","BLOCKSIZE","SIZE","MAXSIZE"],a:"C",m:0,e:"SIZE définit la taille initiale."},
+{id:29,q:"Plusieurs datafiles permettent d'améliorer :",o:["La sécurité uniquement","Les performances et la gestion","Le langage SQL","Le nombre d'utilisateurs"],a:"B",m:0,e:"Performances et gestion de l'espace."},
+{id:30,q:"Les datafiles sont physiquement stockés :",o:["En mémoire RAM","Dans le SGA","Sur le disque","Dans le redo buffer"],a:"C",m:0,e:"Les datafiles sont des fichiers sur disque."},
+{id:31,q:"Concernant les datafiles Oracle :",o:["Ils stockent les données des tables","Ils appartiennent directement à un schéma","Ils sont associés à un tablespace","Ils peuvent contenir des index"],a:"ACD",m:1,e:"Stockent tables et index, associés à un tablespace (pas à un schéma)."},
+{id:32,q:"Un tablespace peut :",o:["Contenir plusieurs datafiles","Être associé à plusieurs bases","Être composé d'un seul datafile","Exister sans datafile"],a:"AC",m:1,e:"Un ou plusieurs datafiles, une seule base."},
+{id:33,q:"Les vues pour consulter les datafiles :",o:["DBA_DATA_FILES","USER_DATAFILES","ALL_DATAFILES","V$DATAFILE"],a:"AD",m:1,e:"DBA_DATA_FILES et V$DATAFILE sont les principales."},
+{id:34,q:"À propos du tablespace SYSTEM :",o:["Il contient le dictionnaire de données","Il peut être mis OFFLINE","Il possède au moins un datafile","Il est facultatif"],a:"AC",m:1,e:"Dictionnaire de données, au moins 1 datafile, NE peut PAS être OFFLINE."},
+{id:35,q:"Un datafile peut :",o:["Être redimensionné","Être supprimé avec DROP DATAFILE","Être mis OFFLINE","Être déplacé physiquement"],a:"ACD",m:1,e:"Redimensionné, offline, déplacé. DROP DATAFILE n'existe pas."},
+{id:36,q:"AUTOEXTEND ON signifie :",o:["Peut grandir automatiquement","Peut dépasser la taille du disque","Peut être limité par MAXSIZE","Peut être réduit automatiquement"],a:"AC",m:1,e:"Croissance auto, limitée par MAXSIZE. Pas de réduction auto."},
+{id:37,q:"Clause(s) concernant l'auto-extension :",o:["AUTOEXTEND ON","MAXSIZE","NEXT","RESIZE"],a:"ABC",m:1,e:"AUTOEXTEND ON, NEXT (incrément), MAXSIZE. RESIZE est manuel."},
+{id:38,q:"Quand un datafile est OFFLINE :",o:["La base s'arrête immédiatement","Les objets sont inaccessibles","Le tablespace peut devenir partiellement inutilisable","Les redo logs sont supprimés"],a:"BC",m:1,e:"Objets inaccessibles, tablespace partiellement inutilisable."},
+{id:39,q:"Les datafiles SYSTEM :",o:["Contiennent les données utilisateurs","Contiennent le dictionnaire de données","Sont critiques pour la base","Peuvent être supprimés"],a:"BC",m:1,e:"Dictionnaire de données, critiques."},
+{id:40,q:"Concernant la taille d'un datafile :",o:["Elle est définie lors de la création","Elle peut être augmentée","Elle peut toujours être réduite","Elle dépend du block size"],a:"ABD",m:1,e:"Définie à la création, peut être augmentée. La réduction peut échouer."},
+{id:41,q:"Les datafiles TEMP :",o:["Stockent les résultats de tri","Contiennent des données permanentes","Peuvent être recréés sans perte","Sont utilisés pour ORDER BY"],a:"ACD",m:1,e:"Tri temporaire, ORDER BY, recréables."},
+{id:42,q:"Un datafile appartient :",o:["À un seul tablespace","À plusieurs tablespaces","À une seule base de données","Directement à un utilisateur"],a:"AC",m:1,e:"Un tablespace, une base de données."},
+{id:43,q:"DBA_DATA_FILES permet de :",o:["Voir le chemin physique","Voir la taille","Voir l'espace libre","Voir l'état ONLINE/OFFLINE"],a:"ABD",m:1,e:"Chemin, taille, état. Espace libre = DBA_FREE_SPACE."},
+{id:44,q:"Les blocs Oracle :",o:["Sont stockés dans les datafiles","Ont une taille fixe dans une base","Sont l'unité minimale de stockage","Correspondent à une ligne"],a:"ABC",m:1,e:"Unité minimale, taille fixe, stockés dans datafiles."},
+{id:45,q:"On peut supprimer un datafile :",o:["Avec DROP DATAFILE","En supprimant le tablespace","Directement au niveau OS","Avec INCLUDING DATAFILES"],a:"BD",m:1,e:"Via DROP TABLESPACE INCLUDING DATAFILES."},
+{id:46,q:"Un bigfile tablespace :",o:["Contient un seul datafile logique","Peut atteindre de très grandes tailles","Ne supporte pas AUTOEXTEND","Simplifie l'administration"],a:"ABD",m:1,e:"1 datafile, grande taille, administration simplifiée."},
+{id:47,q:"Les datafiles peuvent améliorer :",o:["Les performances disque","La sécurité réseau","La gestion de l'espace","La parallélisation I/O"],a:"ACD",m:1,e:"Performances, gestion espace, I/O parallèles."},
+{id:48,q:"Concernant RESIZE :",o:["Peut échouer si blocs utilisés","Peut réduire à zéro","Ne modifie pas les données existantes","Est toujours possible"],a:"AC",m:1,e:"Peut échouer si blocs utilisés. Ne supprime pas les données."},
+{id:49,q:"Les informations sur l'espace libre sont dans :",o:["DBA_FREE_SPACE","DBA_DATA_FILES","USER_TABLES","V$LOG"],a:"A",m:0,e:"DBA_FREE_SPACE pour l'espace libre."},
+{id:50,q:"Si un datafile est perdu physiquement :",o:["La base continue normalement","Le tablespace devient inaccessible","Une récupération peut être nécessaire","Les redo logs suffisent toujours"],a:"BC",m:1,e:"Tablespace inaccessible, récupération nécessaire."},
+{id:51,q:"Les datafiles UNDO :",o:["Stockent les anciennes versions","Sont utilisés pour le rollback","Peuvent être supprimés à chaud","Sont nécessaires à la cohérence"],a:"ABD",m:1,e:"Anciennes versions, rollback, cohérence."},
+{id:52,q:"Un datafile peut être :",o:["En lecture seule","En écriture seule","ONLINE","OFFLINE"],a:"ACD",m:1,e:"Lecture seule, ONLINE, OFFLINE. Pas d'écriture seule."},
+{id:53,q:"Le block size Oracle :",o:["Peut varier entre datafiles","Est défini au niveau de la base","Influence les performances","Est modifiable après création"],a:"BC",m:1,e:"Défini à la création de la base, influence les performances."},
+{id:54,q:"Concernant les chemins des datafiles :",o:["Visibles dans DBA_DATA_FILES","Stockés dans le control file","Peuvent être modifiés","Stockés uniquement dans le SGA"],a:"ABC",m:1,e:"Dans DBA_DATA_FILES et control file, modifiables."},
+{id:55,q:"Les datafiles sont :",o:["Des fichiers physiques","Stockés sur disque","Gérés par Oracle","Stockés en mémoire"],a:"ABC",m:1,e:"Fichiers physiques sur disque, gérés par Oracle."},
+{id:56,q:"USER_DATAFILES affiche :",o:["Les datafiles de l'utilisateur","Tous les datafiles","Les datafiles accessibles","Les datafiles SYSTEM"],a:"A",m:0,e:"Note: USER_DATAFILES n'existe pas vraiment."},
+{id:57,q:"On ajoute un datafile avec :",o:["CREATE DATAFILE","ALTER TABLESPACE","ADD DATAFILE","ALTER DATABASE"],a:"BD",m:1,e:"ALTER TABLESPACE ou ALTER DATABASE."},
+{id:58,q:"Les datafiles peuvent contenir :",o:["Tables","Index","Vues","Segments"],a:"ABD",m:1,e:"Tables, index, segments. Vues = objets logiques."},
+{id:59,q:"Suppression OS d'un datafile :",o:["Oracle est automatiquement informé","Elle peut corrompre la base","Elle est une bonne pratique","Elle nécessite une récupération"],a:"BD",m:1,e:"Corruption possible, récupération nécessaire."},
+{id:60,q:"Les datafiles sont indispensables pour :",o:["Stocker les données","Démarrer une instance","Accéder aux tablespaces","Exécuter les requêtes"],a:"ACD",m:1,e:"Stockage, accès tablespaces, requêtes."},
+{id:61,q:"ALTER TABLESPACE users ADD DATAFILE '/u01/users02.dbf' SIZE 100M;",o:["Crée un nouveau tablespace","Ajoute un datafile au tablespace USERS","Supprime un datafile","Alloue 100 Mo"],a:"BD",m:1,e:"Ajoute un datafile de 100 Mo au tablespace USERS."},
+{id:62,q:"DROP DATAFILE '/u01/users01.dbf';",o:["Commande valide","Provoque une erreur Oracle","Supprime physiquement le fichier","Supprime la référence logique"],a:"B",m:0,e:"DROP DATAFILE n'existe pas = erreur."},
+{id:63,q:"SELECT file_name, bytes FROM dba_data_files;",o:["Voir le chemin physique","Voir la taille des datafiles","Voir l'espace libre","Voir tous les datafiles"],a:"ABD",m:1,e:"Chemin et taille de tous les datafiles."},
+{id:64,q:"ALTER DATABASE DATAFILE '...' RESIZE 50M;",o:["Peut échouer si blocs utilisés","Supprime les données excédentaires","Modifie la taille physique","Est toujours possible"],a:"AC",m:1,e:"Modifie la taille, peut échouer si blocs utilisés."},
+{id:65,q:"AUTOEXTEND ON NEXT 10M MAXSIZE 200M;",o:["Active l'extension automatique","Limite la taille à 200 Mo","Réduit la taille actuelle","Définit l'incrément"],a:"ABD",m:1,e:"Active AUTOEXTEND, incrément 10M, max 200M."},
+{id:66,q:"ALTER DATABASE DATAFILE '/system01.dbf' OFFLINE;",o:["Commande autorisée","Provoque une erreur","Peut arrêter la base","Met SYSTEM hors ligne"],a:"BC",m:1,e:"SYSTEM ne peut pas être mis offline = erreur."},
+{id:67,q:"SELECT COUNT(*) FROM dba_extents WHERE file_id = 7;",o:["Vérifie si le datafile est vide","Compte les tables","Prépare une suppression","Mesure l'espace libre"],a:"AC",m:1,e:"Compte les extents pour vérifier si vide avant suppression."},
+{id:68,q:"ALTER DATABASE DATAFILE '...' DROP;",o:["Supprime la référence Oracle","Supprime le fichier OS","Nécessite que le datafile soit OFFLINE","Laisse le tablespace intact"],a:"ACD",m:1,e:"Supprime la référence, datafile doit être OFFLINE."},
+{id:69,q:"CREATE TABLESPACE test_ts DATAFILE '...' SIZE 100M;",o:["Crée un tablespace","Crée un datafile","Crée une table","Alloue 100 Mo"],a:"ABD",m:1,e:"Crée tablespace + datafile de 100 Mo."},
+{id:70,q:"rm /u01/users02.dbf (au niveau OS)",o:["Oracle est automatiquement informé","Peut rendre le tablespace inaccessible","Nécessite une récupération","Est une bonne pratique"],a:"BC",m:1,e:"Tablespace inaccessible, récupération nécessaire."},
+{id:71,q:"ALTER TABLE emp MOVE TABLESPACE users;",o:["Déplace la table","Libère l'espace dans l'ancien datafile","Déplace automatiquement les index","Aide à vider un datafile"],a:"ABD",m:1,e:"Déplace table, libère espace. Index = manuel."},
+{id:72,q:"ALTER DATABASE DATAFILE '...' ONLINE;",o:["Met le datafile en ligne","Nécessite que le datafile soit OFFLINE","Crée un nouveau datafile","Rend les objets accessibles"],a:"AD",m:1,e:"Met en ligne, objets accessibles."},
+{id:73,q:"SELECT tablespace_name FROM dba_data_files WHERE file_name LIKE '%users%';",o:["Retourne le tablespace","Utilise le dictionnaire de données","Montre l'espace libre","Est valide SQL"],a:"ABD",m:1,e:"Requête SQL valide sur le dictionnaire."},
+{id:74,q:"ALTER TABLESPACE users DROP DATAFILE '...';",o:["Commande valide","Supprime un datafile","Provoque une erreur","Piège d'examen"],a:"CD",m:1,e:"Syntaxe incorrecte = piège d'examen."},
+{id:75,q:"SELECT file_id, bytes/1024/1024 MB FROM dba_data_files;",o:["Affiche la taille en Mo","Affiche l'espace libre","Utilise une conversion correcte","Est souvent utilisée"],a:"ACD",m:1,e:"Taille en Mo, conversion correcte, usage courant."},
+{id:76,q:"ALTER DATABASE DATAFILE '/undo01.dbf' DROP;",o:["Possible si OFFLINE","Interdit pour UNDO actif","Provoque une erreur","Supprime l'UNDO"],a:"BC",m:1,e:"UNDO actif ne peut pas être supprimé."},
+{id:77,q:"CREATE BIGFILE TABLESPACE bf_ts DATAFILE '...' SIZE 10G;",o:["Crée un bigfile tablespace","Autorise plusieurs datafiles","Autorise AUTOEXTEND","Ne permet pas de supprimer le datafile"],a:"AC",m:1,e:"Bigfile = 1 datafile, AUTOEXTEND supporté."},
+{id:78,q:"ALTER DATABASE DATAFILE '...' RESIZE 0M;",o:["Libère tout l'espace","Provoque une erreur","Supprime le datafile","Piège classique"],a:"BD",m:1,e:"RESIZE 0M = erreur. Piège d'examen classique."},
+{id:79,q:"SELECT * FROM dba_free_space;",o:["Affiche l'espace libre","Est lié aux datafiles","Affiche les segments","Utile avant un RESIZE"],a:"ABD",m:1,e:"Espace libre par tablespace, utile avant RESIZE."},
+{id:80,q:"DROP TABLESPACE users;",o:["Supprime le tablespace","Supprime les datafiles","Supprime toujours les fichiers OS","Peut laisser les datafiles sur disque"],a:"AD",m:1,e:"Sans INCLUDING DATAFILES, fichiers restent sur disque."}
+],
+instance:[
+{id:81,q:"Une instance Oracle est composée de :",o:["SGA + processus d'arrière-plan","Datafiles uniquement","Control files uniquement","Redo logs uniquement"],a:"A",m:0,e:"Instance = SGA (mémoire) + processus d'arrière-plan."},
+{id:82,q:"Le fichier de paramètres par défaut est :",o:["init.ora","spfile","pfile","config.ora"],a:"B",m:0,e:"SPFILE (Server Parameter File) est le fichier par défaut depuis 9i."},
+{id:83,q:"Quelle commande affiche les paramètres de l'instance ?",o:["SHOW PARAMETER","GET PARAMETER","VIEW PARAMETER","LIST PARAMETER"],a:"A",m:0,e:"SHOW PARAMETER nom_paramètre."},
+{id:84,q:"Le SGA contient :",o:["Database Buffer Cache","Shared Pool","Redo Log Buffer","Toutes ces réponses"],a:"D",m:0,e:"SGA = Buffer Cache + Shared Pool + Redo Log Buffer + autres."},
+{id:85,q:"Pour modifier un paramètre dynamiquement :",o:["ALTER SYSTEM SET","MODIFY PARAMETER","CHANGE SYSTEM","UPDATE PARAMETER"],a:"A",m:0,e:"ALTER SYSTEM SET paramètre = valeur;"},
+{id:86,q:"Les états d'une instance sont :",o:["SHUTDOWN, NOMOUNT, MOUNT, OPEN","OFF, ON, READY","STOP, START, RUN","CLOSED, OPENED"],a:"A",m:0,e:"4 états: SHUTDOWN → NOMOUNT → MOUNT → OPEN."},
+{id:87,q:"En mode NOMOUNT, Oracle :",o:["Lit le fichier de paramètres","Ouvre les datafiles","Monte le control file","Permet les requêtes"],a:"A",m:0,e:"NOMOUNT = lecture des paramètres, allocation SGA."},
+{id:88,q:"En mode MOUNT, Oracle :",o:["Lit le control file","Ouvre les datafiles","Permet les requêtes SQL","N'alloue pas la SGA"],a:"A",m:0,e:"MOUNT = lecture du control file."},
+{id:89,q:"En mode OPEN, Oracle :",o:["Ouvre les datafiles et redo logs","Permet les connexions utilisateurs","Les deux réponses","Aucune réponse"],a:"C",m:0,e:"OPEN = datafiles ouverts + connexions possibles."},
+{id:90,q:"Le processus SMON sert à :",o:["Récupération de l'instance au démarrage","Écriture des dirty buffers","Gestion des checkpoints","Archivage des redo logs"],a:"A",m:0,e:"SMON = System Monitor, récupération au démarrage."},
+{id:91,q:"Le processus PMON sert à :",o:["Nettoyage après échec de processus","Écriture des redo logs","Lecture des datafiles","Archivage"],a:"A",m:0,e:"PMON = Process Monitor, nettoyage des processus."},
+{id:92,q:"Le processus DBWn sert à :",o:["Écriture des dirty buffers vers les datafiles","Lecture du control file","Gestion des connexions","Archivage des logs"],a:"A",m:0,e:"DBWn = Database Writer, écrit les buffers modifiés."},
+{id:93,q:"Le processus LGWR sert à :",o:["Écriture dans les redo log files","Lecture des datafiles","Gestion de la SGA","Nettoyage des processus"],a:"A",m:0,e:"LGWR = Log Writer, écrit les redo logs."},
+{id:94,q:"SPFILE vs PFILE :",o:["SPFILE est binaire, PFILE est texte","SPFILE peut être modifié dynamiquement","PFILE nécessite un redémarrage pour les changements","Toutes ces réponses"],a:"D",m:0,e:"SPFILE binaire et dynamique, PFILE texte et statique."},
+{id:95,q:"Pour créer un PFILE depuis SPFILE :",o:["CREATE PFILE FROM SPFILE","GENERATE PFILE","EXPORT PFILE","COPY SPFILE TO PFILE"],a:"A",m:0,e:"CREATE PFILE FROM SPFILE;"},
+{id:96,q:"Le paramètre DB_NAME définit :",o:["Le nom de la base de données","La taille de la SGA","Le nombre de processus","Le chemin des datafiles"],a:"A",m:0,e:"DB_NAME = nom unique de la base."},
+{id:97,q:"Le paramètre MEMORY_TARGET :",o:["Gestion automatique de la mémoire","Taille fixe de la SGA","Désactive l'AMM","Aucune réponse"],a:"A",m:0,e:"MEMORY_TARGET = Automatic Memory Management."},
+{id:98,q:"Pour arrêter une instance :",o:["SHUTDOWN IMMEDIATE","STOP DATABASE","END INSTANCE","CLOSE DATABASE"],a:"A",m:0,e:"SHUTDOWN [NORMAL|IMMEDIATE|ABORT|TRANSACTIONAL]."},
+{id:99,q:"SHUTDOWN ABORT :",o:["Arrêt brutal sans récupération propre","Attend la fin des transactions","Fait un checkpoint","Est recommandé"],a:"A",m:0,e:"ABORT = arrêt brutal, récupération nécessaire au redémarrage."},
+{id:100,q:"V$INSTANCE affiche :",o:["L'état de l'instance","Les datafiles","Les tablespaces","Les utilisateurs"],a:"A",m:0,e:"V$INSTANCE = informations sur l'instance courante."}
+],
+redo:[
+{id:101,q:"Les fichiers redo log servent à :",o:["Enregistrer toutes les modifications de la base","Stocker les données permanentes","Sauvegarder les paramètres","Gérer les connexions"],a:"A",m:0,e:"Redo logs = journal de toutes les modifications pour la récupération."},
+{id:102,q:"Un groupe de redo log contient :",o:["Un ou plusieurs membres (fichiers)","Une seule table","Un seul datafile","Un seul control file"],a:"A",m:0,e:"Groupe = plusieurs membres (mirroring pour sécurité)."},
+{id:103,q:"Le nombre minimum de groupes de redo log est :",o:["1","2","3","4"],a:"B",m:0,e:"Minimum 2 groupes pour permettre le switch."},
+{id:104,q:"Un log switch se produit quand :",o:["Un groupe de redo est plein","La base s'arrête","Un utilisateur se connecte","Un tablespace est créé"],a:"A",m:0,e:"Switch = passage au groupe suivant quand le courant est plein."},
+{id:105,q:"Le processus LGWR écrit dans :",o:["Les redo log files","Les datafiles","Les control files","Le SPFILE"],a:"A",m:0,e:"LGWR (Log Writer) écrit dans les redo logs."},
+{id:106,q:"Pour ajouter un groupe de redo log :",o:["ALTER DATABASE ADD LOGFILE GROUP","CREATE LOGFILE","ADD REDO GROUP","INSERT LOGFILE"],a:"A",m:0,e:"ALTER DATABASE ADD LOGFILE GROUP n ('chemin') SIZE taille;"},
+{id:107,q:"Pour ajouter un membre à un groupe :",o:["ALTER DATABASE ADD LOGFILE MEMBER","ADD LOG MEMBER","CREATE MEMBER","INSERT MEMBER"],a:"A",m:0,e:"ALTER DATABASE ADD LOGFILE MEMBER 'chemin' TO GROUP n;"},
+{id:108,q:"La vue V$LOG affiche :",o:["L'état des groupes de redo log","Les datafiles","Les tablespaces","Les utilisateurs"],a:"A",m:0,e:"V$LOG = informations sur les groupes de redo."},
+{id:109,q:"La vue V$LOGFILE affiche :",o:["Les membres des groupes de redo","Les datafiles","Les control files","Les tablespaces"],a:"A",m:0,e:"V$LOGFILE = membres (fichiers) des groupes."},
+{id:110,q:"Un groupe de redo peut être dans l'état :",o:["CURRENT","ACTIVE","INACTIVE","Tous ces états"],a:"D",m:0,e:"CURRENT (en cours), ACTIVE (nécessaire), INACTIVE (réutilisable)."},
+{id:111,q:"Le mode ARCHIVELOG :",o:["Archive les redo logs avant réutilisation","Supprime les redo logs","Désactive les redo logs","Aucune réponse"],a:"A",m:0,e:"ARCHIVELOG = sauvegarde des redo logs pour récupération complète."},
+{id:112,q:"Le processus ARCn :",o:["Archive les redo logs pleins","Écrit dans les datafiles","Gère les connexions","Nettoie les processus"],a:"A",m:0,e:"ARCn = Archiver, copie les redo logs vers l'archive."},
+{id:113,q:"Pour forcer un log switch :",o:["ALTER SYSTEM SWITCH LOGFILE","FORCE SWITCH","LOG SWITCH","CHANGE LOG"],a:"A",m:0,e:"ALTER SYSTEM SWITCH LOGFILE;"},
+{id:114,q:"Pour supprimer un groupe de redo :",o:["ALTER DATABASE DROP LOGFILE GROUP","DELETE LOGFILE","REMOVE LOG GROUP","DROP REDO"],a:"A",m:0,e:"ALTER DATABASE DROP LOGFILE GROUP n;"},
+{id:115,q:"On ne peut pas supprimer un groupe :",o:["CURRENT ou ACTIVE","INACTIVE","Archivé","Aucune restriction"],a:"A",m:0,e:"Impossible de supprimer un groupe CURRENT ou ACTIVE."},
+{id:116,q:"La taille des redo logs influence :",o:["La fréquence des log switches","La taille des tables","Le nombre d'utilisateurs","La taille du SGA"],a:"A",m:0,e:"Grands redo logs = moins de switches."},
+{id:117,q:"Le checkpoint :",o:["Synchronise les datafiles avec les redo logs","Supprime les redo logs","Crée de nouveaux groupes","Archive les logs"],a:"A",m:0,e:"Checkpoint = écriture des dirty buffers vers les datafiles."},
+{id:118,q:"Le processus CKPT :",o:["Signale les checkpoints à DBWn","Écrit dans les redo logs","Gère les connexions","Archive les logs"],a:"A",m:0,e:"CKPT = Checkpoint process, coordonne les checkpoints."},
+{id:119,q:"Les redo logs sont essentiels pour :",o:["La récupération après crash","Le stockage permanent","La gestion des utilisateurs","Les performances uniquement"],a:"A",m:0,e:"Redo logs = récupération des données après crash."},
+{id:120,q:"En NOARCHIVELOG :",o:["Les redo logs sont écrasés sans archive","Récupération complète impossible","Les deux réponses","Aucune réponse"],a:"C",m:0,e:"NOARCHIVELOG = pas d'archive, récupération limitée."}
+],
+control:[
+{id:121,q:"Le fichier de contrôle contient :",o:["Informations sur la structure de la base","Les données utilisateurs","Les requêtes SQL","Les mots de passe"],a:"A",m:0,e:"Control file = métadonnées sur la structure de la base."},
+{id:122,q:"Le control file stocke :",o:["Nom de la base, chemins des datafiles et redo logs","Les tables utilisateurs","Les index","Les vues"],a:"A",m:0,e:"DB name, SCN, chemins des fichiers, etc."},
+{id:123,q:"Le nombre recommandé de control files est :",o:["1","2 ou plus (multiplexage)","5","10"],a:"B",m:0,e:"Multiplexage recommandé pour la sécurité."},
+{id:124,q:"Pour multiplexer les control files :",o:["Modifier CONTROL_FILES dans le SPFILE","CREATE CONTROL FILE","COPY CONTROL FILE","ADD CONTROL FILE"],a:"A",m:0,e:"Modifier le paramètre CONTROL_FILES."},
+{id:125,q:"La vue V$CONTROLFILE affiche :",o:["Les chemins des control files","Les datafiles","Les tablespaces","Les utilisateurs"],a:"A",m:0,e:"V$CONTROLFILE = liste des control files."},
+{id:126,q:"Le control file est lu en mode :",o:["MOUNT","NOMOUNT","OPEN","SHUTDOWN"],a:"A",m:0,e:"MOUNT = lecture du control file."},
+{id:127,q:"Si le control file est perdu :",o:["La base ne peut pas démarrer","La base fonctionne normalement","Les données sont supprimées","Aucun impact"],a:"A",m:0,e:"Sans control file = impossible de monter la base."},
+{id:128,q:"Pour recréer un control file :",o:["CREATE CONTROLFILE","REBUILD CONTROL","GENERATE CONTROLFILE","NEW CONTROL"],a:"A",m:0,e:"CREATE CONTROLFILE REUSE DATABASE nom ...;"},
+{id:129,q:"Le control file est mis à jour :",o:["À chaque checkpoint et changement de structure","Jamais","Une fois par jour","Au démarrage uniquement"],a:"A",m:0,e:"Mise à jour continue : checkpoints, ajout de fichiers, etc."},
+{id:130,q:"Le paramètre CONTROL_FILES :",o:["Liste les chemins des control files","Définit la taille","Crée de nouveaux fichiers","Supprime les fichiers"],a:"A",m:0,e:"CONTROL_FILES = liste des emplacements."},
+{id:131,q:"Pour sauvegarder le control file :",o:["ALTER DATABASE BACKUP CONTROLFILE TO 'chemin'","BACKUP CONTROL","SAVE CONTROLFILE","COPY CONTROL"],a:"A",m:0,e:"ALTER DATABASE BACKUP CONTROLFILE TO 'chemin';"},
+{id:132,q:"Le control file est :",o:["Binaire","Texte","XML","JSON"],a:"A",m:0,e:"Fichier binaire, non éditable directement."},
+{id:133,q:"Le SCN (System Change Number) est stocké dans :",o:["Le control file","Les datafiles uniquement","Les redo logs uniquement","Le SPFILE"],a:"A",m:0,e:"SCN dans control file et datafiles pour la synchronisation."},
+{id:134,q:"Le control file trace :",o:["Les checkpoints","Les connexions utilisateurs","Les requêtes SQL","Les erreurs de syntaxe"],a:"A",m:0,e:"Historique des checkpoints et informations de récupération."},
+{id:135,q:"En cas de perte d'un control file (multiplexé) :",o:["Copier un fichier existant et redémarrer","La base est perdue","Recréer toute la base","Impossible de récupérer"],a:"A",m:0,e:"Copier un control file sain et modifier CONTROL_FILES."},
+{id:136,q:"ALTER DATABASE BACKUP CONTROLFILE TO TRACE :",o:["Génère un script de recréation","Copie le fichier binaire","Supprime le control file","Archive le control file"],a:"A",m:0,e:"Génère un script SQL pour recréer le control file."},
+{id:137,q:"Le control file est obligatoire :",o:["Oui","Non","Seulement en production","Seulement en développement"],a:"A",m:0,e:"Le control file est indispensable."},
+{id:138,q:"La taille du control file dépend de :",o:["MAXDATAFILES, MAXLOGFILES, etc.","La taille des tables","Le nombre d'utilisateurs","La version d'Oracle"],a:"A",m:0,e:"Paramètres MAX* définissent la taille maximale."},
+{id:139,q:"Les control files doivent être sur :",o:["Des disques différents (recommandé)","Le même disque obligatoirement","En mémoire","Dans le SGA"],a:"A",m:0,e:"Disques différents pour la redondance."},
+{id:140,q:"V$DATABASE utilise les informations du :",o:["Control file","Datafiles","Redo logs","SPFILE"],a:"A",m:0,e:"V$DATABASE lit les infos du control file."}
+],
+tablespace:[
+{id:141,q:"Un tablespace est :",o:["Une unité logique de stockage","Un fichier physique","Un processus","Une vue"],a:"A",m:0,e:"Tablespace = conteneur logique de segments."},
+{id:142,q:"Le tablespace SYSTEM contient :",o:["Le dictionnaire de données","Les données utilisateurs uniquement","Les redo logs","Les control files"],a:"A",m:0,e:"SYSTEM = dictionnaire de données Oracle."},
+{id:143,q:"Le tablespace SYSAUX contient :",o:["Les composants auxiliaires Oracle","Les données utilisateurs","Les redo logs","Les sauvegardes"],a:"A",m:0,e:"SYSAUX = composants optionnels (AWR, etc.)."},
+{id:144,q:"Le tablespace TEMP sert à :",o:["Les opérations de tri temporaires","Le stockage permanent","Les sauvegardes","Les redo logs"],a:"A",m:0,e:"TEMP = tri, hash, opérations temporaires."},
+{id:145,q:"Le tablespace UNDO sert à :",o:["Stocker les anciennes versions des données","Le stockage permanent","Les index","Les vues"],a:"A",m:0,e:"UNDO = rollback et lecture cohérente."},
+{id:146,q:"Pour créer un tablespace :",o:["CREATE TABLESPACE","ADD TABLESPACE","NEW TABLESPACE","INSERT TABLESPACE"],a:"A",m:0,e:"CREATE TABLESPACE nom DATAFILE 'chemin' SIZE taille;"},
+{id:147,q:"Pour supprimer un tablespace :",o:["DROP TABLESPACE","DELETE TABLESPACE","REMOVE TABLESPACE","ERASE TABLESPACE"],a:"A",m:0,e:"DROP TABLESPACE nom [INCLUDING CONTENTS AND DATAFILES];"},
+{id:148,q:"Un tablespace peut être :",o:["ONLINE ou OFFLINE","Seulement ONLINE","Seulement OFFLINE","Ni l'un ni l'autre"],a:"A",m:0,e:"ALTER TABLESPACE nom ONLINE/OFFLINE;"},
+{id:149,q:"Un tablespace en READ ONLY :",o:["Ne peut pas être modifié","Peut être modifié","Est supprimé","Est archivé"],a:"A",m:0,e:"READ ONLY = pas de modification possible."},
+{id:150,q:"DBA_TABLESPACES affiche :",o:["La liste des tablespaces","Les datafiles","Les utilisateurs","Les tables"],a:"A",m:0,e:"DBA_TABLESPACES = informations sur tous les tablespaces."},
+{id:151,q:"Un segment est :",o:["Un objet qui occupe de l'espace (table, index)","Un fichier physique","Un processus","Une vue"],a:"A",m:0,e:"Segment = table, index, cluster, etc."},
+{id:152,q:"Un extent est :",o:["Un ensemble contigu de blocs","Un fichier","Un processus","Une table"],a:"A",m:0,e:"Extent = allocation de blocs contigus."},
+{id:153,q:"La hiérarchie de stockage est :",o:["Tablespace → Segment → Extent → Bloc","Bloc → Extent → Segment → Tablespace","Fichier → Table → Index","Aucune réponse"],a:"A",m:0,e:"Tablespace contient Segments, qui contiennent Extents, qui contiennent Blocs."},
+{id:154,q:"Pour agrandir un tablespace :",o:["Ajouter un datafile ou AUTOEXTEND","Supprimer des tables","Créer un nouveau tablespace","Redémarrer la base"],a:"A",m:0,e:"ALTER TABLESPACE ADD DATAFILE ou AUTOEXTEND ON."},
+{id:155,q:"Le tablespace par défaut d'un utilisateur :",o:["Stocke ses objets par défaut","Est obligatoirement SYSTEM","Ne peut pas être changé","Est toujours TEMP"],a:"A",m:0,e:"DEFAULT TABLESPACE = où sont créés les objets de l'utilisateur."},
+{id:156,q:"QUOTA sur un tablespace :",o:["Limite l'espace utilisable par un utilisateur","Augmente l'espace","Supprime le tablespace","Archive le tablespace"],a:"A",m:0,e:"ALTER USER nom QUOTA taille ON tablespace;"},
+{id:157,q:"Un tablespace BIGFILE :",o:["Contient un seul très grand datafile","Contient plusieurs datafiles","Est plus petit qu'un smallfile","N'existe pas"],a:"A",m:0,e:"BIGFILE = 1 datafile jusqu'à 128TB."},
+{id:158,q:"Pour mettre un tablespace en lecture seule :",o:["ALTER TABLESPACE nom READ ONLY","SET TABLESPACE READONLY","LOCK TABLESPACE","FREEZE TABLESPACE"],a:"A",m:0,e:"ALTER TABLESPACE nom READ ONLY;"},
+{id:159,q:"Le tablespace USERS :",o:["Est souvent le tablespace par défaut","Est obligatoire","Contient le dictionnaire","Est en lecture seule"],a:"A",m:0,e:"USERS = tablespace par défaut typique pour les utilisateurs."},
+{id:160,q:"Pour voir l'espace utilisé par tablespace :",o:["DBA_FREE_SPACE et DBA_DATA_FILES","USER_TABLES","V$LOG","V$INSTANCE"],a:"A",m:0,e:"DBA_FREE_SPACE = espace libre, DBA_DATA_FILES = taille totale."}
+],
+access:[
+{id:161,q:"Pour se connecter à Oracle en tant que SYSDBA :",o:["CONNECT / AS SYSDBA","LOGIN SYSDBA","ACCESS SYSDBA","ENTER SYSDBA"],a:"A",m:0,e:"CONNECT / AS SYSDBA ou CONNECT user/pwd AS SYSDBA."},
+{id:162,q:"SQL*Plus est :",o:["Un outil en ligne de commande pour Oracle","Un langage de programmation","Un type de tablespace","Un processus d'arrière-plan"],a:"A",m:0,e:"SQL*Plus = interface CLI pour Oracle."},
+{id:163,q:"Le fichier tnsnames.ora contient :",o:["Les alias de connexion réseau","Les paramètres de l'instance","Les mots de passe","Les datafiles"],a:"A",m:0,e:"tnsnames.ora = configuration des connexions réseau."},
+{id:164,q:"Le listener Oracle :",o:["Écoute les connexions réseau","Écrit les redo logs","Gère les tablespaces","Archive les logs"],a:"A",m:0,e:"Listener = processus qui accepte les connexions."},
+{id:165,q:"Pour démarrer le listener :",o:["lsnrctl start","start listener","begin listener","run lsnr"],a:"A",m:0,e:"lsnrctl start [nom_listener]"},
+{id:166,q:"Le fichier listener.ora :",o:["Configure le listener","Configure l'instance","Stocke les données","Archive les logs"],a:"A",m:0,e:"listener.ora = paramètres du listener."},
+{id:167,q:"Oracle Net :",o:["Permet les connexions réseau à Oracle","Est un tablespace","Est un type de fichier","Est un processus"],a:"A",m:0,e:"Oracle Net = couche réseau pour les connexions."},
+{id:168,q:"Le service Oracle :",o:["Identifie une base de données sur le réseau","Est un fichier physique","Est un processus utilisateur","Est une table"],a:"A",m:0,e:"Service = nom logique pour se connecter à une base."},
+{id:169,q:"Pour vérifier le status du listener :",o:["lsnrctl status","check listener","status lsnr","view listener"],a:"A",m:0,e:"lsnrctl status [nom_listener]"},
+{id:170,q:"Une connexion DEDICATED :",o:["Un processus serveur par utilisateur","Plusieurs utilisateurs partagent un processus","Pas de processus serveur","Connexion locale uniquement"],a:"A",m:0,e:"DEDICATED = 1 server process par session."},
+{id:171,q:"Une connexion SHARED :",o:["Plusieurs utilisateurs partagent des processus","Un processus par utilisateur","Pas de processus serveur","Connexion locale uniquement"],a:"A",m:0,e:"SHARED = dispatchers partagés."},
+{id:172,q:"Le SID (System Identifier) :",o:["Identifie une instance Oracle","Est un fichier","Est un tablespace","Est un processus"],a:"A",m:0,e:"SID = nom unique de l'instance."},
+{id:173,q:"Pour se connecter localement :",o:["CONNECT user/password","REMOTE user/password","LINK user/password","ACCESS user/password"],a:"A",m:0,e:"CONNECT username/password[@service]"},
+{id:174,q:"Le rôle SYSDBA permet :",o:["L'administration complète de la base","La lecture seule","La création de tables uniquement","Aucun privilège spécial"],a:"A",m:0,e:"SYSDBA = privilèges administrateur complets."},
+{id:175,q:"Le rôle SYSOPER permet :",o:["Les opérations de base (startup, shutdown)","L'administration complète","La création de tables","La suppression de la base"],a:"A",m:0,e:"SYSOPER = opérations de base sans accès aux données."},
+{id:176,q:"Easy Connect :",o:["Connexion sans tnsnames.ora","Connexion obligatoire avec tnsnames","Connexion locale uniquement","Aucune connexion"],a:"A",m:0,e:"Easy Connect: CONNECT user/pwd@host:port/service"},
+{id:177,q:"Le port par défaut du listener est :",o:["1521","1433","3306","5432"],a:"A",m:0,e:"Port 1521 par défaut pour Oracle."},
+{id:178,q:"Pour arrêter le listener :",o:["lsnrctl stop","stop listener","end listener","kill lsnr"],a:"A",m:0,e:"lsnrctl stop [nom_listener]"},
+{id:179,q:"V$SESSION affiche :",o:["Les sessions connectées","Les datafiles","Les tablespaces","Les redo logs"],a:"A",m:0,e:"V$SESSION = informations sur les sessions actives."},
+{id:180,q:"Le fichier sqlnet.ora :",o:["Configure les paramètres réseau du client","Stocke les données","Archive les logs","Gère les tablespaces"],a:"A",m:0,e:"sqlnet.ora = configuration réseau client/serveur."}
+]
+};
+
+let ch='datafiles',qIdx=0,okCnt=0,koCnt=0,totCnt=0,sel={},done=new Set(),mode='quiz';
+
+function setCh(c){
+    ch=c;qIdx=0;sel={};done=new Set();
+    document.querySelectorAll('.ch-tab').forEach(t=>t.classList.remove('active'));
+    event.target.classList.add('active');
+    render();
+}
+
+function setMode(m){
+    mode=m;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    if(m==='quiz'||m==='revision'){
+        document.getElementById('quizSection').classList.add('active');
+        render();
+    }else if(m==='course'){
+        document.getElementById('courseSection').classList.add('active');
+        renderCourse();
+    }else if(m==='answers'){
+        document.getElementById('answersSection').classList.add('active');
+        renderAnswers();
+    }
+}
+
+function render(){
+    const qs=Q[ch];
+    if(!qs||!qs.length)return;
+    const q=qs[qIdx];
+    const c=document.getElementById('qContainer');
+    const letters=['A','B','C','D','E'];
+    const answered=done.has(qIdx);
+    
+    c.innerHTML=`<div class="card">
+        <div class="q-header">
+            <span class="q-num">Q${q.id} / ${qs.length}</span>
+            <span class="q-type">${q.m?'Choix Multiples':'Choix Unique'}</span>
+        </div>
+        <div class="q-text">${q.q}</div>
+        <div class="opts">${q.o.map((opt,i)=>{
+            const l=letters[i];
+            let cls='opt';
+            if(answered){
+                cls+=' dis';
+                if(q.a.includes(l))cls+=' ok';
+                else if(sel[qIdx]?.includes(l))cls+=' ko';
+            }else if(sel[qIdx]?.includes(l))cls+=' sel';
+            return `<div class="${cls}" onclick="selOpt('${l}',${q.m})"><div class="opt-let">${l}</div><div class="opt-text">${opt}</div></div>`;
+        }).join('')}</div>
+        <div class="expl ${answered||mode==='revision'?'show':''}">
+            <div class="expl-title">💡 Explication</div>
+            <div class="expl-text">${q.e}<br><br><strong>Réponse: ${q.a}</strong></div>
+        </div>
+    </div>`;
+    
+    document.getElementById('valBtn').style.display=answered?'none':'block';
+    document.getElementById('nextBtn').style.display=answered||mode==='revision'?'block':'none';
+    document.getElementById('prevBtn').disabled=qIdx===0;
+    
+    const prog=(done.size/qs.length)*100;
+    document.getElementById('progFill').style.width=prog+'%';
+    document.getElementById('progTxt').textContent=`${done.size}/${qs.length}`;
+}
+
+function selOpt(l,multi){
+    if(done.has(qIdx))return;
+    if(!sel[qIdx])sel[qIdx]=[];
+    if(multi){
+        const idx=sel[qIdx].indexOf(l);
+        if(idx>-1)sel[qIdx].splice(idx,1);
+        else sel[qIdx].push(l);
+    }else sel[qIdx]=[l];
+    render();
+}
+
+function validate(){
+    if(!sel[qIdx]||!sel[qIdx].length){alert('Sélectionnez une réponse!');return;}
+    const q=Q[ch][qIdx];
+    const s=sel[qIdx].sort().join('');
+    const a=q.a.split('').sort().join('');
+    done.add(qIdx);totCnt++;
+    if(s===a)okCnt++;else koCnt++;
+    updateStats();render();
+}
+
+function next(){if(qIdx<Q[ch].length-1){qIdx++;render();}}
+function prev(){if(qIdx>0){qIdx--;render();}}
+
+function updateStats(){
+    document.getElementById('ok').textContent=okCnt;
+    document.getElementById('ko').textContent=koCnt;
+    document.getElementById('tot').textContent=totCnt;
+}
+
+function renderAnswers(){
+    const s=document.getElementById('answersSection');
+    let html='<div class="card course"><h2>📋 Toutes les Réponses</h2>';
+    for(const[k,qs]of Object.entries(Q)){
+        html+=`<h3>${k.toUpperCase()}</h3><div class="answers-grid">`;
+        qs.forEach(q=>{html+=`<div class="ans-item"><span class="num">Q${q.id}</span> <span class="ans">${q.a}</span></div>`;});
+        html+='</div>';
+    }
+    html+='</div>';s.innerHTML=html;
+}
+
+function renderCourse(){
+    document.getElementById('courseSection').innerHTML=`
+<div class="card course">
+<h2>📁 1. Fichiers de Données (Datafiles)</h2>
+<p>Les <strong>datafiles</strong> sont des fichiers physiques (.dbf) stockant les données de la base.</p>
+<h3>Points Clés</h3>
+<ul>
+<li>Un datafile appartient à <strong>UN SEUL tablespace</strong></li>
+<li>Un tablespace peut avoir <strong>plusieurs datafiles</strong></li>
+<li>Unité minimale = <strong>bloc Oracle</strong></li>
+<li><code>DBA_DATA_FILES</code> = infos sur les datafiles</li>
+<li><code>DBA_FREE_SPACE</code> = espace libre</li>
+</ul>
+<h3>Commandes Essentielles</h3>
+<div class="code-block">-- Ajouter un datafile
+ALTER TABLESPACE users ADD DATAFILE '/u01/users02.dbf' SIZE 100M;
+
+-- Auto-extension
+ALTER DATABASE DATAFILE '/u01/users02.dbf' AUTOEXTEND ON NEXT 10M MAXSIZE 500M;
+
+-- Redimensionner
+ALTER DATABASE DATAFILE '/u01/users02.dbf' RESIZE 200M;
+
+-- Supprimer (via tablespace)
+DROP TABLESPACE test_ts INCLUDING CONTENTS AND DATAFILES;</div>
+<div class="warn"><div class="warn-title">⚠️ Pièges d'Examen</div>
+<ul>
+<li><code>DROP DATAFILE</code> n'existe PAS!</li>
+<li><code>RESIZE 0M</code> = erreur</li>
+<li>SYSTEM ne peut PAS être OFFLINE</li>
+</ul></div>
+</div>
+
+<div class="card course">
+<h2>⚙️ 2. Instance et Fichiers de Paramètres</h2>
+<p><strong>Instance</strong> = SGA (mémoire) + Processus d'arrière-plan</p>
+<div class="schema">
+<div class="schema-title">Architecture Instance</div>
+<div class="schema-box orange">SGA</div>
+<span class="schema-arrow">+</span>
+<div class="schema-box cyan">Processus (SMON, PMON, DBWn, LGWR, CKPT)</div>
+</div>
+<h3>États de l'Instance</h3>
+<div class="schema">
+<div class="schema-box purple">SHUTDOWN</div>
+<span class="schema-arrow">→</span>
+<div class="schema-box orange">NOMOUNT</div>
+<span class="schema-arrow">→</span>
+<div class="schema-box cyan">MOUNT</div>
+<span class="schema-arrow">→</span>
+<div class="schema-box green">OPEN</div>
+</div>
+<table>
+<tr><th>État</th><th>Action</th></tr>
+<tr><td>NOMOUNT</td><td>Lecture SPFILE, allocation SGA</td></tr>
+<tr><td>MOUNT</td><td>Lecture control file</td></tr>
+<tr><td>OPEN</td><td>Ouverture datafiles et redo logs</td></tr>
+</table>
+<h3>SPFILE vs PFILE</h3>
+<table>
+<tr><th>SPFILE</th><th>PFILE</th></tr>
+<tr><td>Binaire</td><td>Texte (init.ora)</td></tr>
+<tr><td>Modifiable dynamiquement</td><td>Nécessite redémarrage</td></tr>
+</table>
+<div class="code-block">SHOW PARAMETER db_name;
+ALTER SYSTEM SET memory_target = 1G SCOPE=BOTH;
+CREATE PFILE FROM SPFILE;</div>
+</div>
+
+<div class="card course">
+<h2>📝 3. Fichiers de Journalisation (Redo Logs)</h2>
+<p>Les <strong>redo logs</strong> enregistrent toutes les modifications pour la récupération.</p>
+<h3>Concepts Clés</h3>
+<ul>
+<li><strong>Groupe</strong> = ensemble de membres (mirroring)</li>
+<li><strong>Minimum 2 groupes</strong> requis</li>
+<li><strong>Log Switch</strong> = passage au groupe suivant</li>
+<li><strong>LGWR</strong> = écrit dans les redo logs</li>
+</ul>
+<div class="schema">
+<div class="schema-title">Cycle des Redo Logs</div>
+<div class="schema-box green">Groupe 1 (CURRENT)</div>
+<span class="schema-arrow">→</span>
+<div class="schema-box cyan">Groupe 2</div>
+<span class="schema-arrow">→</span>
+<div class="schema-box purple">Groupe 3</div>
+<span class="schema-arrow">→</span>
+<div class="schema-box green">Groupe 1...</div>
+</div>
+<h3>Modes</h3>
+<table>
+<tr><th>ARCHIVELOG</th><th>NOARCHIVELOG</th></tr>
+<tr><td>Redo archivés avant écrasement</td><td>Redo écrasés sans archive</td></tr>
+<tr><td>Récupération complète possible</td><td>Récupération limitée</td></tr>
+</table>
+<div class="code-block">-- Ajouter un groupe
+ALTER DATABASE ADD LOGFILE GROUP 4 ('/u01/redo04.log') SIZE 100M;
+
+-- Ajouter un membre
+ALTER DATABASE ADD LOGFILE MEMBER '/u02/redo04b.log' TO GROUP 4;
+
+-- Forcer switch
+ALTER SYSTEM SWITCH LOGFILE;
+
+-- Vues
+SELECT * FROM V$LOG;
+SELECT * FROM V$LOGFILE;</div>
+</div>
+
+<div class="card course">
+<h2>🎛️ 4. Fichiers de Contrôle (Control Files)</h2>
+<p>Le <strong>control file</strong> contient les métadonnées sur la structure de la base.</p>
+<h3>Contenu</h3>
+<ul>
+<li>Nom de la base (DB_NAME)</li>
+<li>Chemins des datafiles et redo logs</li>
+<li>SCN (System Change Number)</li>
+<li>Historique des checkpoints</li>
+</ul>
+<h3>Bonnes Pratiques</h3>
+<ul>
+<li><strong>Multiplexer</strong> sur plusieurs disques</li>
+<li>Minimum <strong>2 copies</strong> recommandées</li>
+</ul>
+<div class="code-block">-- Voir les control files
+SELECT * FROM V$CONTROLFILE;
+SHOW PARAMETER control_files;
+
+-- Sauvegarder
+ALTER DATABASE BACKUP CONTROLFILE TO '/backup/control.bak';
+ALTER DATABASE BACKUP CONTROLFILE TO TRACE;</div>
+<div class="tip"><div class="tip-title">💡 Récupération</div>
+Si un control file est perdu (multiplexé): copier un fichier sain et modifier CONTROL_FILES.</div>
+</div>
+
+<div class="card course">
+<h2>📦 5. Tablespaces</h2>
+<p>Un <strong>tablespace</strong> est une unité logique de stockage contenant des segments.</p>
+<div class="schema">
+<div class="schema-title">Hiérarchie de Stockage</div>
+<div class="schema-box orange">Tablespace</div>
+<span class="schema-arrow">→</span>
+<div class="schema-box cyan">Segment (table, index)</div>
+<span class="schema-arrow">→</span>
+<div class="schema-box green">Extent</div>
+<span class="schema-arrow">→</span>
+<div class="schema-box purple">Bloc</div>
+</div>
+<h3>Tablespaces Système</h3>
+<table>
+<tr><th>Nom</th><th>Rôle</th></tr>
+<tr><td>SYSTEM</td><td>Dictionnaire de données (obligatoire)</td></tr>
+<tr><td>SYSAUX</td><td>Composants auxiliaires</td></tr>
+<tr><td>TEMP</td><td>Opérations temporaires (tri)</td></tr>
+<tr><td>UNDO</td><td>Anciennes versions (rollback)</td></tr>
+<tr><td>USERS</td><td>Données utilisateurs (par défaut)</td></tr>
+</table>
+<div class="code-block">-- Créer
+CREATE TABLESPACE data_ts DATAFILE '/u01/data01.dbf' SIZE 500M AUTOEXTEND ON;
+
+-- Modifier
+ALTER TABLESPACE data_ts READ ONLY;
+ALTER TABLESPACE data_ts OFFLINE;
+
+-- Supprimer
+DROP TABLESPACE data_ts INCLUDING CONTENTS AND DATAFILES;
+
+-- Vues
+SELECT * FROM DBA_TABLESPACES;
+SELECT * FROM DBA_DATA_FILES;</div>
+</div>
+
+<div class="card course">
+<h2>🔌 6. Accès à une BD Oracle</h2>
+<h3>Composants Réseau</h3>
+<ul>
+<li><strong>Listener</strong>: écoute les connexions (port 1521)</li>
+<li><strong>tnsnames.ora</strong>: alias de connexion</li>
+<li><strong>listener.ora</strong>: configuration du listener</li>
+<li><strong>sqlnet.ora</strong>: paramètres réseau</li>
+</ul>
+<div class="code-block">-- Listener
+lsnrctl start
+lsnrctl status
+lsnrctl stop
+
+-- Connexion SQL*Plus
+sqlplus / as sysdba
+sqlplus user/password@service
+sqlplus user/password@host:1521/service  -- Easy Connect</div>
+<h3>Privilèges Spéciaux</h3>
+<table>
+<tr><th>Rôle</th><th>Permissions</th></tr>
+<tr><td>SYSDBA</td><td>Administration complète</td></tr>
+<tr><td>SYSOPER</td><td>Startup/Shutdown (pas d'accès données)</td></tr>
+</table>
+<div class="code-block">-- Vues utiles
+SELECT * FROM V$SESSION;
+SELECT * FROM V$INSTANCE;</div>
+</div>
+`;
+}
+
+render();
+</script>
+</body>
+</html>
+
